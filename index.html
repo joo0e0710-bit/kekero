@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2 기말고사 공부 계획표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fffbeb;
+      --bg-card: #ffffff;
+      --bg-sub: #fef3c7;
+      --border-main: #f59e0b;
+      --border-soft: #fde68a;
+      --text-main: #292524;
+      --text-muted: #78716c;
+      --accent-dark: #b45309;
+      --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body.minimal-theme {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-sub: #f4f4f5;
+      --border-main: #18181b;
+      --border-soft: #d4d4d8;
+      --text-main: #09090b;
+      --text-muted: #52525b;
+      --accent-dark: #09090b;
+      --font-display: 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Subject Color Coding (Kero Pastel Theme) */
+    .subj-econ { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .subj-span { background-color: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .subj-micro { background-color: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .subj-ai { background-color: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .subj-math { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .subj-etc { background-color: #f3f4f6; color: #374151; border-color: #d1d5db; }
+
+    .bar-econ { background-color: #f59e0b; }
+    .bar-span { background-color: #f43f5e; }
+    .bar-micro { background-color: #0284c7; }
+    .bar-ai { background-color: #7c3aed; }
+    .bar-math { background-color: #059669; }
+    .bar-etc { background-color: #6b7280; }
+
+    /* Minimal Theme Overrides for Printability */
+    body.minimal-theme .subj-econ,
+    body.minimal-theme .subj-span,
+    body.minimal-theme .subj-micro,
+    body.minimal-theme .subj-ai,
+    body.minimal-theme .subj-math,
+    body.minimal-theme .subj-etc {
+      background-color: #ffffff;
+      color: #09090b;
+      border-color: #71717a;
+    }
+
+    body.minimal-theme .bar-econ,
+    body.minimal-theme .bar-span,
+    body.minimal-theme .bar-micro,
+    body.minimal-theme .bar-ai,
+    body.minimal-theme .bar-math,
+    body.minimal-theme .bar-etc {
+      background-color: #18181b;
+    }
+
+    body.minimal-theme .kero-only {
+      display: none !important;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid #f59e0b;
+      background-color: rgba(254, 243, 199, 0.45);
+      border-radius: 4px;
+    }
+
+    body.minimal-theme [contenteditable="true"]:focus {
+      outline: 1.5px solid #18181b;
+      background-color: #f4f4f5;
+    }
+
+    .task-done-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Filter Chip Active State */
+    .filter-btn.active {
+      background-color: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+      font-weight: 700;
+    }
+
+    body.minimal-theme .filter-btn.active {
+      background-color: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Sticky Top Toolbar -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="kero-only inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 border border-amber-400 text-amber-800 font-bold text-xs">케로</span>
+        <div>
+          <h1 class="font-display text-base sm:text-lg text-amber-900 leading-none">2026-2 기말고사 한눈에 보는 공부 계획표</h1>
+          <p class="text-[11px] text-stone-500 mt-0.5">12/01(화) ~ 12/18(금) · 과목별 컬러 구분 &amp; 주간 캘린더</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- View Mode Toggle -->
+        <div class="inline-flex rounded-full bg-stone-100 p-0.5 border border-stone-200">
+          <button id="btnViewCalendar" onclick="setViewMode('calendar')" class="px-3 py-1 rounded-full text-xs font-bold transition bg-amber-500 text-white shadow-sm">
+            주간 달력형
+          </button>
+          <button id="btnViewAgenda" onclick="setViewMode('agenda')" class="px-3 py-1 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900">
+            목록형 보기
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="btnThemeToggle" onclick="toggleTheme()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 transition">
+          테마 전환 (케로 / 미니멀)
+        </button>
+
+        <!-- Print -->
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-800 transition">
+          인쇄 / PDF
+        </button>
+
+        <!-- Reset -->
+        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+          초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 pt-4 space-y-4">
+
+    <!-- Top Summary & Kero Dashboard -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 print-break-inside">
+      <!-- Overall & Subject Progress (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-amber-200 p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display text-base text-amber-900">전체 학습 진행 현황</h2>
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">완료 <span id="doneHours">4.7h</span></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">잔여 <span id="remainHours">39.8h</span></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">총 <span id="totalHours">44.5h</span> (<span id="overallPct">11%</span>)</span>
+            </div>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border border-amber-200 mb-3.5">
+            <div id="overallBar" class="h-full bg-gradient-to-r from-amber-400 to-rose-400 transition-all duration-300" style="width: 11%;"></div>
+          </div>
+        </div>
+
+        <!-- Subject Mini Progress Cards -->
+        <div id="subjectProgressGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Kero 3 Image Slots & Cheer Memo (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-amber-200 p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-base text-amber-900">케로 응원 보드</span>
+          <div class="kero-only no-print flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-stone-500">사진 크기</span>
+            <input type="range" id="keroSizeSlider" min="60" max="150" value="88" oninput="updateKeroSize(this.value)" class="w-24 accent-amber-500 cursor-pointer" />
+            <span id="keroSizeLabel" class="text-[11px] font-bold text-amber-800 w-9 text-right">88px</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <!-- 3 Uploadable Kero Slots -->
+          <div id="keroSlotsContainer" class="kero-only flex items-center justify-center gap-2 shrink-0">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Editable Cheer Memo -->
+          <div id="cheerMemo" contenteditable="true" onblur="updateMemo(this.innerText)" class="w-full flex-1 bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 text-xs leading-relaxed text-stone-800 min-h-[88px]">
+            목요일(12/03) 분량 2.5h를 금~일과 시험 직전 복습일에 깔끔하게 나눠 넣었어! 금요일부터 다시 차근차근 가보자!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Timetable Strip & Subject Filter Bar -->
+    <section class="bg-white rounded-2xl border-2 border-amber-200 p-3.5 shadow-sm space-y-2.5 print-break-inside">
+      <!-- Fixed Exam Dates -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="font-display text-sm text-amber-900 mr-1">시험 시간표:</span>
+        <span class="px-2.5 py-1 rounded-full bg-violet-50 text-violet-900 border border-violet-200 font-semibold">
+          <strong>12/14(월)</strong> 15:00 인공지능의 이해
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-900 border border-rose-200 font-semibold">
+          <strong>12/16(수)</strong> 10:30 스페인어 · 13:30 경제성장과 경기변동 · 15:00 미시2
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold">
+          <strong>12/18(금)</strong> 09:00 인문사회기초수학 (예상)
+        </span>
+      </div>
+
+      <!-- Subject Quick Filter Buttons -->
+      <div class="no-print pt-2 border-t border-amber-100 flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-bold text-stone-500 mr-1">과목 필터:</span>
+        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn active px-2.5 py-1 rounded-full text-xs border border-stone-300 bg-white text-stone-700 transition">전체 보기</button>
+        <button onclick="setFilter('스페인어')" data-filter="스페인어" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-rose-200 bg-rose-50/70 text-rose-900 transition">스페인어</button>
+        <button onclick="setFilter('경제성장과 경기변동')" data-filter="경제성장과 경기변동" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-amber-200 bg-amber-50/70 text-amber-900 transition">경제성장과 경기변동</button>
+        <button onclick="setFilter('미시2')" data-filter="미시2" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-sky-200 bg-sky-50/70 text-sky-900 transition">미시2</button>
+        <button onclick="setFilter('인공지능의 이해')" data-filter="인공지능의 이해" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-violet-200 bg-violet-50/70 text-violet-900 transition">인공지능의 이해</button>
+        <button onclick="setFilter('인문사회기초수학')" data-filter="인문사회기초수학" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-emerald-200 bg-emerald-50/70 text-emerald-900 transition">인문사회기초수학</button>
+        <button onclick="setFilter('EXAM')" data-filter="EXAM" class="filter-btn px-2.5 py-1 rounded-full text-xs border border-red-300 bg-red-50 text-red-800 font-semibold transition">시험일만 보기</button>
+      </div>
+    </section>
+
+    <!-- Main Schedule Container -->
+    <div id="scheduleRoot" class="space-y-5">
+      <!-- Rendered via JS -->
+    </div>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-stone-200">
+      <h3 class="font-display text-lg text-stone-900">일정표 초기화</h3>
+      <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+        수정한 내용과 체크 표시, 업로드한 케로 이미지를 12/03(목) 미진행 반영 초기 상태로 되돌릴까요?
+      </p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700">취소</button>
+        <button onclick="confirmReset()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">초기화하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kero_finals_2026_2_scannable_v1';
+
+    const SUBJECT_STYLES = {
+      '경제성장과 경기변동': { badge: 'subj-econ', bar: 'bar-econ', short: '경성변', exam: '12/16 13:30' },
+      '스페인어': { badge: 'subj-span', bar: 'bar-span', short: '스페인어', exam: '12/16 10:30' },
+      '미시2': { badge: 'subj-micro', bar: 'bar-micro', short: '미시2', exam: '12/16 15:00' },
+      '인공지능의 이해': { badge: 'subj-ai', bar: 'bar-ai', short: '인공지능', exam: '12/14 15:00' },
+      '인문사회기초수학': { badge: 'subj-math', bar: 'bar-math', short: '기초수학', exam: '12/18 09:00' },
+      '기타': { badge: 'subj-etc', bar: 'bar-etc', short: '기타', exam: '' }
+    };
+
+    function getDefaultKeroSvg(idx) {
+      const svgs = [
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#fef3c7"/><circle cx="28" cy="40" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><circle cx="28" cy="40" r="9" fill="#fde68a"/><circle cx="92" cy="40" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><circle cx="92" cy="40" r="9" fill="#fde68a"/><circle cx="60" cy="64" r="34" fill="#fbbf24" stroke="#78350f" stroke-width="3"/><circle cx="47" cy="58" r="4" fill="#451a03"/><circle cx="73" cy="58" r="4" fill="#451a03"/><ellipse cx="39" cy="66" rx="5" ry="2.8" fill="#fb7185" opacity="0.7"/><ellipse cx="81" cy="66" rx="5" ry="2.8" fill="#fb7185" opacity="0.7"/><path d="M52 69 Q60 80 68 69 Z" fill="#fda4af" stroke="#78350f" stroke-width="2"/></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#ffe4e6"/><circle cx="28" cy="40" r="17" fill="#fbbf24" stroke="#78350f" stroke-width="3"/><circle cx="92" cy="40" r="17" fill="#fbbf24" stroke="#78350f" stroke-width="3"/><circle cx="60" cy="64" r="34" fill="#fde047" stroke="#78350f" stroke-width="3"/><path d="M41 59 Q46 53 51 59" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/><path d="M69 59 Q74 53 79 59" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/><path d="M53 71 Q56.5 75 60 71 Q63.5 75 67 71" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/><path d="M20 20 L23 26 L29 29 L23 32 L20 38 L17 32 L11 29 L17 26 Z" fill="#f59e0b"/></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#e0f2fe"/><circle cx="28" cy="40" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><circle cx="92" cy="40" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><circle cx="60" cy="64" r="34" fill="#fbbf24" stroke="#78350f" stroke-width="3"/><circle cx="48" cy="58" r="4" fill="#451a03"/><circle cx="72" cy="58" r="4" fill="#451a03"/><ellipse cx="60" cy="72" rx="14" ry="8" fill="#fb7185" opacity="0.65"/></svg>`
+      ];
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[idx] || svgs[0]);
+    }
+
+    const INITIAL_DATA = {
+      theme: 'kero',
+      viewMode: 'calendar',
+      filter: 'ALL',
+      keroSize: 88,
+      keroImages: [getDefaultKeroSvg(0), getDefaultKeroSvg(1), getDefaultKeroSvg(2)],
+      memo: '목요일(12/03) 분량 2.5h를 금~일과 시험 직전 복습일에 깔끔하게 나눠 넣었어! 금요일부터 다시 차근차근 가보자!',
+      weeks: [
+        {
+          title: '1주차 · 기출 회독 & 스페인어 진도 확보 (12/01 ~ 12/06)',
+          leadingEmpty: 1, // Monday 11/30 empty slot so Tuesday 12/01 aligns under 화
+          days: [
+            {
+              date: '12/01 (화)',
+              status: '완료',
+              note: '완료 기록 반영',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '25 기출 전반부 풀이 및 개념 정리', hours: 2.0, done: true }
+              ]
+            },
+            {
+              date: '12/02 (수)',
+              status: '완료',
+              note: '스페인어 13과 1/3 완료',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '25 기출 후반부 완료 (총 4h 완수)', hours: 2.0, done: true },
+                { subject: '스페인어', text: '13과 학습 (1/3 완료)', hours: 0.7, done: true }
+              ]
+            },
+            {
+              date: '12/03 (목)',
+              status: '미진행(이월)',
+              isRest: true,
+              note: '공부 미진행 (0h) → 12/04~06 이월',
+              tasks: []
+            },
+            {
+              date: '12/04 (금)',
+              status: '진행예정',
+              note: '평일 집중 (최대 4.0h)',
+              tasks: [
+                { subject: '스페인어', text: '13과 나머지 2/3(1.3h) + 14과 전체(2.0h)', hours: 3.3, done: false },
+                { subject: '경제성장과 경기변동', text: '20 기출 도입·문제 훑어보기', hours: 0.7, done: false }
+              ]
+            },
+            {
+              date: '12/05 (토)',
+              status: '진행예정',
+              note: '알바 + 저녁 동아리 (최대 2.0h)',
+              tasks: [
+                { subject: '스페인어', text: '15과 전체 학습', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/06 (일)',
+              status: '진행예정',
+              note: '알바 외 시간 활용 (최대 4.0h)',
+              tasks: [
+                { subject: '스페인어', text: '16과 전체(2.0h) + 17과 완강(2.0h)', hours: 4.0, done: false }
+              ]
+            }
+          ]
+        },
+        {
+          title: '2주차 · 12/14·12/16 시험 대비 집중 주간 (12/07 ~ 12/13)',
+          leadingEmpty: 0,
+          days: [
+            {
+              date: '12/07 (월)',
+              status: '진행예정',
+              note: '평일 4.0h',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '20 기출 이어서 풀이', hours: 2.0, done: false },
+                { subject: '미시2', text: '6과 이론 복습 및 연습문제', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/08 (화)',
+              status: '진행예정',
+              note: '평일 4.0h',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '20 기출 마무리(1.3h) + 19 기출 시작(0.7h)', hours: 2.0, done: false },
+                { subject: '미시2', text: '7과 이론 복습 및 연습문제', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/09 (수)',
+              status: '진행예정',
+              note: '평일 4.0h',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '19 기출 이어서 풀이', hours: 2.0, done: false },
+                { subject: '미시2', text: '8과 이론 복습 및 연습문제', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/10 (목)',
+              status: '진행예정',
+              note: '평일 4.0h',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '19 기출 완료(1.3h) + 18 기출 시작(0.7h)', hours: 2.0, done: false },
+                { subject: '미시2', text: '9과 이론 복습 및 연습문제', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/11 (금)',
+              status: '진행예정',
+              note: '평일 4.0h',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '18 기출 이어서 풀이', hours: 2.0, done: false },
+                { subject: '인공지능의 이해', text: '8과 [113p] 유니브 문제 풀기 (전반)', hours: 2.0, done: false }
+              ]
+            },
+            {
+              date: '12/12 (토)',
+              status: '진행예정',
+              note: '알바 후 저녁 집중 (최대 3.0h)',
+              tasks: [
+                { subject: '인공지능의 이해', text: '8과 [113p] 마무리(1.0h) + 9과 [71p] 유니브(2.0h)', hours: 3.0, done: false }
+              ]
+            },
+            {
+              date: '12/13 (일)',
+              status: '진행예정',
+              note: '주말 복습일 (알바 외 4.0h)',
+              tasks: [
+                { subject: '인공지능의 이해', text: '10과 [58p] 유니브 문제 풀기 및 전 범위 점검', hours: 1.5, done: false },
+                { subject: '경제성장과 경기변동', text: '18 기출 나머지 1.3h 완수 + 전 회차 요약', hours: 1.5, done: false },
+                { subject: '스페인어', text: '13~17과 문법·어휘 1차 총정리', hours: 1.0, done: false }
+              ]
+            }
+          ]
+        },
+        {
+          title: '3주차 · 기말고사 시험 주간 & 기초수학 집중 (12/14 ~ 12/18)',
+          leadingEmpty: 0,
+          trailingEmpty: 2, // Sat 12/19, Sun 12/20 empty slots
+          days: [
+            {
+              date: '12/14 (월)',
+              status: '시험일',
+              isExam: true,
+              examTitle: '인공지능의 이해 (15:00)',
+              note: '시험 후 12/16 대비 복습',
+              tasks: [
+                { subject: '경제성장과 경기변동', text: '25·20·19·18 기출 오답 최종 복습', hours: 1.5, done: false },
+                { subject: '미시2', text: '6~9과 핵심 그래프·수식 최종 복습', hours: 1.5, done: false }
+              ]
+            },
+            {
+              date: '12/15 (화)',
+              status: '시험전날',
+              note: '내일(12/16) 3과목 연속 시험 대비',
+              tasks: [
+                { subject: '스페인어', text: '13~17과 동사 변화·작문 최종 암기 (10:30)', hours: 2.0, done: false },
+                { subject: '경제성장과 경기변동', text: '핵심 모형·기출 요약 최종 확인 (13:30)', hours: 1.0, done: false },
+                { subject: '미시2', text: '6~9과 주요 풀이 공식 최종 확인 (15:00)', hours: 1.0, done: false }
+              ]
+            },
+            {
+              date: '12/16 (수)',
+              status: '시험 3과목',
+              isExam: true,
+              examTitle: '스페인어(10:30) · 경성변(13:30) · 미시2(15:00)',
+              note: '시험 후 기초수학 시작',
+              tasks: [
+                { subject: '인문사회기초수학', text: '10과 (1.5h) + 9과 (1.5h) 학습 및 문제 풀이', hours: 3.0, done: false }
+              ]
+            },
+            {
+              date: '12/17 (목)',
+              status: '시험전날',
+              note: '기초수학(12/18 09:00 예상) 올인',
+              tasks: [
+                { subject: '인문사회기초수학', text: '8과 (1.5h) + 7과 (1.5h) 학습 및 문제 풀이', hours: 3.0, done: false },
+                { subject: '인문사회기초수학', text: '6-1과 (1.5h) + 6과 (1.5h) 완강 및 총복습', hours: 3.0, done: false }
+              ]
+            },
+            {
+              date: '12/18 (금)',
+              status: '시험종료',
+              isExam: true,
+              examTitle: '인문사회기초수학 (09:00 예상)',
+              note: '2026-2 기말고사 완주!',
+              tasks: [
+                { subject: '기타', text: '2026-2 기말고사 전체 종료! 수고한 나에게 보상하기', hours: 0.0, done: false }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      if (state.theme === 'minimal') {
+        document.body.classList.add('minimal-theme');
+      } else {
+        document.body.classList.remove('minimal-theme');
+      }
+    }
+
+    window.toggleTheme = function() {
+      state.theme = state.theme === 'kero' ? 'minimal' : 'kero';
+      applyTheme();
+      saveState();
+    };
+
+    window.setViewMode = function(mode) {
+      state.viewMode = mode;
+      const btnCal = document.getElementById('btnViewCalendar');
+      const btnAg = document.getElementById('btnViewAgenda');
+      if (mode === 'calendar') {
+        btnCal.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-amber-500 text-white shadow-sm';
+        btnAg.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900';
+      } else {
+        btnAg.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-amber-500 text-white shadow-sm';
+        btnCal.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900';
+      }
+      saveState();
+      renderSchedule();
+    };
+
+    window.setFilter = function(filterVal) {
+      state.filter = filterVal;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === filterVal) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      renderSchedule();
+    };
+
+    window.updateMemo = function(val) {
+      state.memo = val.trim();
+      saveState();
+    };
+
+    window.updateKeroSize = function(val) {
+      state.keroSize = parseInt(val, 10) || 88;
+      document.getElementById('keroSizeLabel').textContent = `${state.keroSize}px`;
+      renderKeroSlots();
+      saveState();
+    };
+
+    function renderKeroSlots() {
+      const container = document.getElementById('keroSlotsContainer');
+      container.innerHTML = '';
+      const size = state.keroSize || 88;
+
+      state.keroImages.forEach((src, idx) => {
+        const label = document.createElement('label');
+        label.className = 'relative cursor-pointer group rounded-xl overflow-hidden border-2 border-amber-300 bg-amber-50 shadow-sm shrink-0 transition-transform hover:scale-105';
+        label.style.width = `${size}px`;
+        label.style.height = `${size}px`;
+        label.title = '클릭하여 사진 변경';
+
+        label.innerHTML = `
+          <img src="${src}" alt="케로 슬롯 ${idx + 1}" class="w-full h-full object-cover" />
+          <div class="no-print absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-[10px] font-bold">
+            변경
+          </div>
+          <input type="file" accept="image/*" onchange="uploadKeroImage(event, ${idx})" class="hidden" />
+        `;
+        container.appendChild(label);
+      });
+
+      const slider = document.getElementById('keroSizeSlider');
+      const label = document.getElementById('keroSizeLabel');
+      if (slider) slider.value = size;
+      if (label) label.textContent = `${size}px`;
+    }
+
+    window.uploadKeroImage = function(e, idx) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.keroImages[idx] = reader.result;
+        renderKeroSlots();
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function updateDashboardStats() {
+      let total = 0;
+      let done = 0;
+      const subjOrder = ['경제성장과 경기변동', '스페인어', '미시2', '인공지능의 이해', '인문사회기초수학'];
+      const subjStats = {};
+      subjOrder.forEach(s => { subjStats[s] = { total: 0, done: 0 }; });
+
+      state.weeks.forEach(w => {
+        w.days.forEach(d => {
+          d.tasks.forEach(t => {
+            const h = parseFloat(t.hours) || 0;
+            total += h;
+            if (t.done) done += h;
+            if (subjStats[t.subject]) {
+              subjStats[t.subject].total += h;
+              if (t.done) subjStats[t.subject].done += h;
+            }
+          });
+        });
+      });
+
+      const remain = Math.max(0, total - done);
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('doneHours').textContent = `${done.toFixed(1)}h`;
+      document.getElementById('remainHours').textContent = `${remain.toFixed(1)}h`;
+      document.getElementById('totalHours').textContent = `${total.toFixed(1)}h`;
+      document.getElementById('overallPct').textContent = `${pct}%`;
+      document.getElementById('overallBar').style.width = `${Math.min(100, pct)}%`;
+
+      const grid = document.getElementById('subjectProgressGrid');
+      grid.innerHTML = '';
+
+      subjOrder.forEach(subj => {
+        const info = subjStats[subj];
+        const style = SUBJECT_STYLES[subj];
+        const sPct = info.total > 0 ? Math.round((info.done / info.total) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-2 ${style.badge} transition`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span>${style.short}</span>
+            <span>${sPct}%</span>
+          </div>
+          <div class="text-[10px] opacity-80 mt-0.5">${info.done.toFixed(1)} / ${info.total.toFixed(1)}h</div>
+          <div class="w-full h-1.5 bg-white/80 rounded-full overflow-hidden mt-1 border border-black/10">
+            <div class="h-full ${style.bar} transition-all duration-300" style="width: ${sPct}%"></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDayCard(day, wIdx, dIdx) {
+      const filter = state.filter || 'ALL';
+      const filteredTasks = day.tasks
+        .map((task, tIdx) => ({ task, tIdx }))
+        .filter(({ task }) => {
+          if (filter === 'ALL' || filter === 'EXAM') return true;
+          return task.subject === filter;
+        });
+
+      const isDimmedByFilter =
+        (filter === 'EXAM' && !day.isExam) ||
+        (filter !== 'ALL' && filter !== 'EXAM' && filteredTasks.length === 0);
+
+      const totalDayHours = day.tasks.reduce((sum, t) => sum + (parseFloat(t.hours) || 0), 0);
+      const allTasksDone = day.tasks.length > 0 && day.tasks.every(t => t.done);
+
+      let cardBg = 'bg-white border-amber-200';
+      let badgeStyle = 'bg-amber-100 text-amber-900 border-amber-300';
+      let badgeLabel = day.status || '진행예정';
+
+      if (day.isExam) {
+        cardBg = 'bg-rose-50/50 border-rose-300 ring-1 ring-rose-200';
+        badgeStyle = 'bg-rose-600 text-white border-rose-700';
+        badgeLabel = day.status;
+      } else if (day.isRest && day.tasks.length === 0) {
+        cardBg = 'bg-stone-100/80 border-stone-300';
+        badgeStyle = 'bg-stone-200 text-stone-700 border-stone-300';
+        badgeLabel = day.status || '미진행';
+      } else if (allTasksDone) {
+        cardBg = 'bg-emerald-50/60 border-emerald-300';
+        badgeStyle = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        badgeLabel = '완료';
+      }
+
+      const card = document.createElement('article');
+      card.className = `rounded-xl border-2 p-2.5 shadow-sm flex flex-col justify-between transition-all ${cardBg} ${isDimmedByFilter ? 'opacity-25 scale-[0.99]' : 'opacity-100'}`;
+
+      const tasksHtml = filteredTasks.map(({ task, tIdx }) => {
+        const st = SUBJECT_STYLES[task.subject] || SUBJECT_STYLES['기타'];
+        return `
+          <div class="group/item flex items-start gap-1.5 p-1.5 rounded-lg bg-white border border-stone-200/90 text-xs shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${wIdx}, ${dIdx}, ${tIdx})" class="mt-0.5 w-3.5 h-3.5 accent-amber-500 rounded cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1 mb-0.5">
+                <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-bold border ${st.badge}">${escapeHtml(st.short)}</span>
+                <div class="flex items-center gap-1">
+                  <span contenteditable="true" onblur="editTaskHours(${wIdx}, ${dIdx}, ${tIdx}, this.innerText)" class="text-[10.5px] font-bold text-stone-600 bg-stone-100 px-1.5 rounded">${(parseFloat(task.hours) || 0).toFixed(1)}h</span>
+                  <button onclick="deleteTask(${wIdx}, ${dIdx}, ${tIdx})" class="no-print opacity-0 group-hover/item:opacity-100 text-stone-400 hover:text-rose-600 text-xs font-bold leading-none px-0.5" title="삭제">×</button>
+                </div>
+              </div>
+              <div contenteditable="true" onblur="editTaskText(${wIdx}, ${dIdx}, ${tIdx}, this.innerText)" class="text-[11.5px] leading-snug text-stone-800 break-keep ${task.done ? 'task-done-text' : ''}">${escapeHtml(task.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const examBannerHtml = day.examTitle
+        ? `<div class="mb-1.5 px-2 py-1 rounded-lg bg-rose-100/90 border border-rose-300 text-rose-950 text-[11px] font-bold leading-tight">🎯 ${escapeHtml(day.examTitle)}</div>`
+        : '';
+
+      const emptyRestHtml = (day.tasks.length === 0)
+        ? `<div class="py-3 text-center text-[11px] text-stone-500 bg-white/70 rounded-lg border border-dashed border-stone-300">학습 없음 (다음 날로 이월됨)</div>`
+        : '';
+
+      card.innerHTML = `
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between gap-1 pb-1.5 mb-1.5 border-b border-black/10">
+            <span class="font-display text-sm text-stone-900">${escapeHtml(day.date)}</span>
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] font-extrabold text-stone-700">${totalDayHours > 0 ? totalDayHours.toFixed(1) + 'h' : '0h'}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeStyle}">${escapeHtml(badgeLabel)}</span>
+            </div>
+          </div>
+
+          ${examBannerHtml}
+
+          <!-- Sub Note -->
+          <div contenteditable="true" onblur="editDayNote(${wIdx}, ${dIdx}, this.innerText)" class="text-[10.5px] text-stone-600 mb-2 px-1.5 py-0.5 rounded bg-black/[0.03] truncate" title="${escapeHtml(day.note)}">${escapeHtml(day.note)}</div>
+
+          <!-- Tasks -->
+          <div class="space-y-1.5">
+            ${tasksHtml}
+            ${emptyRestHtml}
+          </div>
+        </div>
+
+        <!-- Add Task Footer -->
+        <div class="no-print mt-2 pt-1.5 border-t border-black/5 flex items-center justify-between">
+          <select id="subjSelect_${wIdx}_${dIdx}" class="text-[10px] border border-stone-200 rounded px-1 py-0.5 bg-white text-stone-600">
+            <option value="스페인어">스페인어</option>
+            <option value="경제성장과 경기변동">경성변</option>
+            <option value="미시2">미시2</option>
+            <option value="인공지능의 이해">인공지능</option>
+            <option value="인문사회기초수학">기초수학</option>
+            <option value="기타">기타</option>
+          </select>
+          <button onclick="addTask(${wIdx}, ${dIdx})" class="text-[10.5px] font-bold text-amber-800 hover:text-amber-950 px-2 py-0.5 rounded hover:bg-amber-100/70 transition">
+            + 추가
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderSchedule() {
+      const root = document.getElementById('scheduleRoot');
+      root.innerHTML = '';
+      const isCalendar = (state.viewMode || 'calendar') === 'calendar';
+
+      state.weeks.forEach((week, wIdx) => {
+        const sec = document.createElement('section');
+        sec.className = 'bg-white/80 rounded-2xl border-2 border-amber-200 p-3.5 shadow-sm print-break-inside';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between mb-3 pb-1.5 border-b border-amber-200';
+        header.innerHTML = `
+          <h2 class="font-display text-base sm:text-lg text-amber-900">${escapeHtml(week.title)}</h2>
+          <span class="text-xs font-bold text-stone-500">주간 합계: ${week.days.reduce((acc, d) => acc + d.tasks.reduce((s, t) => s + (parseFloat(t.hours) || 0), 0), 0).toFixed(1)}h</span>
+        `;
+        sec.appendChild(header);
+
+        if (isCalendar) {
+          // Weekday Header Row (Desktop 7-col)
+          const dayHeaders = document.createElement('div');
+          dayHeaders.className = 'hidden xl:grid xl:grid-cols-7 gap-2.5 mb-2 text-center text-xs font-bold text-stone-500';
+          ['월 (MON)', '화 (TUE)', '수 (WED)', '목 (THU)', '금 (FRI)', '토 (SAT)', '일 (SUN)'].forEach((label, i) => {
+            const cell = document.createElement('div');
+            cell.className = `py-1 rounded-lg ${i >= 5 ? 'bg-amber-100/70 text-amber-900' : 'bg-stone-100'}`;
+            cell.textContent = label;
+            dayHeaders.appendChild(cell);
+          });
+          sec.appendChild(dayHeaders);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 items-stretch';
+
+          // Leading empty cells for calendar alignment
+          for (let i = 0; i < (week.leadingEmpty || 0); i++) {
+            const empty = document.createElement('div');
+            empty.className = 'hidden xl:flex rounded-xl border border-dashed border-stone-200 bg-stone-50/40 items-center justify-center text-[11px] text-stone-300';
+            empty.textContent = '-';
+            grid.appendChild(empty);
+          }
+
+          week.days.forEach((day, dIdx) => {
+            grid.appendChild(renderDayCard(day, wIdx, dIdx));
+          });
+
+          // Trailing empty cells
+          for (let i = 0; i < (week.trailingEmpty || 0); i++) {
+            const empty = document.createElement('div');
+            empty.className = 'hidden xl:flex rounded-xl border border-dashed border-stone-200 bg-stone-50/40 items-center justify-center text-[11px] text-stone-300';
+            empty.textContent = '종강 이후';
+            grid.appendChild(empty);
+          }
+
+          sec.appendChild(grid);
+        } else {
+          // Clean Agenda Grid (3 columns)
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch';
+          week.days.forEach((day, dIdx) => {
+            grid.appendChild(renderDayCard(day, wIdx, dIdx));
+          });
+          sec.appendChild(grid);
+        }
+
+        root.appendChild(sec);
+      });
+
+      updateDashboardStats();
+    }
+
+    window.toggleTask = function(wIdx, dIdx, tIdx) {
+      state.weeks[wIdx].days[dIdx].tasks[tIdx].done = !state.weeks[wIdx].days[dIdx].tasks[tIdx].done;
+      saveState();
+      renderSchedule();
+    };
+
+    window.editTaskText = function(wIdx, dIdx, tIdx, text) {
+      state.weeks[wIdx].days[dIdx].tasks[tIdx].text = text.trim();
+      saveState();
+    };
+
+    window.editTaskHours = function(wIdx, dIdx, tIdx, val) {
+      const num = parseFloat(val.replace(/[^0-9.]/g, ''));
+      state.weeks[wIdx].days[dIdx].tasks[tIdx].hours = isNaN(num) ? 0 : num;
+      saveState();
+      renderSchedule();
+    };
+
+    window.editDayNote = function(wIdx, dIdx, val) {
+      state.weeks[wIdx].days[dIdx].note = val.trim();
+      saveState();
+    };
+
+    window.addTask = function(wIdx, dIdx) {
+      const sel = document.getElementById(`subjSelect_${wIdx}_${dIdx}`);
+      const subj = sel ? sel.value : '기타';
+      state.weeks[wIdx].days[dIdx].tasks.push({
+        subject: subj,
+        text: '새 학습 항목 (클릭하여 수정)',
+        hours: 1.0,
+        done: false
+      });
+      saveState();
+      renderSchedule();
+    };
+
+    window.deleteTask = function(wIdx, dIdx, tIdx) {
+      state.weeks[wIdx].days[dIdx].tasks.splice(tIdx, 1);
+      saveState();
+      renderSchedule();
+    };
+
+    window.openResetModal = function() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeResetModal = function() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.confirmReset = function() {
+      state = JSON.parse(JSON.stringify(INITIAL_DATA));
+      saveState();
+      applyTheme();
+      document.getElementById('cheerMemo').textContent = state.memo;
+      renderKeroSlots();
+      setFilter('ALL');
+      setViewMode('calendar');
+      closeResetModal();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      document.getElementById('cheerMemo').textContent = state.memo;
+      renderKeroSlots();
+      setViewMode(state.viewMode || 'calendar');
+    });
+  </script>
+</body>
+</html>
